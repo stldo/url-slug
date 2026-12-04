@@ -24,6 +24,9 @@ urlSlug("Sir James Paul McCartney MBE is an English singer-songwriter");
 // sir-james-paul-mc-cartney-mbe-is-an-english-singer-songwriter
 ```
 
+For names containing letters such as Turkish dotless `ı`, see the
+[dictionary example](#letters-that-need-a-dictionary).
+
 ### convert(value[, options])
 
 Returns the `value` converted to a slug.
@@ -223,6 +226,18 @@ convert("♥øß", {
   },
 });
 // loveo-ss
+```
+
+#### Letters that need a dictionary
+
+Some letters, such as Turkish dotless `ı`, have no ASCII equivalent under
+Unicode normalization. Pass an explicit mapping to keep the word together:
+
+```js
+import { convert } from "url-slug";
+
+convert("Iğdır"); // "igd-r"
+convert("Iğdır", { dictionary: { ı: "i" } }); // "igdir"
 ```
 
 ### Compatibility
